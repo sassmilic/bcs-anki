@@ -8,7 +8,6 @@ A command-line tool that generates Anki flashcards for Bosnian/Croatian/Serbian 
 
 ## Features
 
-- **Automatic ijekavian dialect conversion** - Ekavian input is converted to ijekavian
 - **Smart image selection** - Uses stock photos for concrete objects, AI-generated images for abstract concepts
 - **Progress tracking** - Resume interrupted processing sessions
 - **Configurable** - API keys, output paths, and generation parameters via config file

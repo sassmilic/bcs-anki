@@ -6,7 +6,6 @@ from typing import Optional
 
 from .config import Settings
 from .csv_generator import AnkiCSVWriter
-from .dialect import convert_ekavian_to_ijekavian
 from .images import ImageService
 from .llm import LLMClient
 from .logging_config import log_image_prompt, log_word_processing
@@ -39,16 +38,7 @@ class WordProcessor:
             ProcessingResult with generated cards or error
         """
         try:
-            # Step 1: Dialect normalization
-            log_word_processing(word, "dialect check")
-            conversion = convert_ekavian_to_ijekavian(word)
-            if conversion.was_converted:
-                logger.info(
-                    f"Converted '{word}' to ijekavian: '{conversion.converted}'"
-                )
-                word = conversion.converted
-
-            # Step 2: Generate definition
+            # Step 1: Generate definition
             log_word_processing(word, "generating definition")
             definition = self.llm.generate_definition(word)
             log_word_processing(
@@ -57,23 +47,23 @@ class WordProcessor:
                 details=f"canonical: {definition.canonical_form}",
             )
 
-            # Step 3: Generate sentences
+            # Step 2: Generate sentences
             log_word_processing(word, "generating sentences")
             sentences = self.llm.generate_sentences(word, definition)
             log_word_processing(word, "sentences generated")
 
-            # Step 4: Decide image type
+            # Step 3: Decide image type
             log_word_processing(word, "deciding image type")
             image_type, english_translation = self.llm.decide_image_type(word, definition)
 
-            # Step 5: Generate image prompt if needed
+            # Step 4: Generate image prompt if needed
             ai_prompt: Optional[str] = None
             if image_type == "ai":
                 log_word_processing(word, "generating image prompt")
                 ai_prompt = self.llm.generate_image_prompt(word, definition)
                 log_image_prompt(word, ai_prompt)
 
-            # Step 6: Get image
+            # Step 5: Get image
             log_word_processing(word, f"getting image ({image_type})")
             image_result = self.image_service.get_image(
                 word=definition.canonical_form,
@@ -87,7 +77,7 @@ class WordProcessor:
                 details=f"file: {image_result.filename}",
             )
 
-            # Step 7: Create image card
+            # Step 6: Create image card
             image_card = ImageCard(
                 image_filename=image_result.filename,
                 canonical_form=definition.canonical_form,
