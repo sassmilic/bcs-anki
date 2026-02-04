@@ -1,0 +1,26 @@
+# BCS-Anki Flashcard Generator Configuration
+# Copy this file to config.yaml and customize as needed
+
+# API Configuration
+# Set your OpenAI API key here or use the OPENAI_API_KEY environment variable
+# openai_api_key: "sk-..."
+image_generation_model: "dall-e-3"  # Options: dall-e-2, dall-e-3
+image_size: "1024x1024"
+
+# Stock Image API (optional - for concrete objects like "jabuka")
+# If not configured, all images will use AI generation
+stock_image_api: "unsplash"  # Options: unsplash, pexels, pixabay
+# stock_image_api_key: "..."  # Or use UNSPLASH_API_KEY environment variable
+
+# Paths
+# anki_media_folder: "/home/user/Anki2/User 1/collection.media"
+output_folder: "./output"
+temp_image_folder: "./temp_images"
+log_file: "./processing.log"
+
+# Processing
+rate_limit_delay_seconds: 2  # Delay between API calls to avoid rate limits
+tags: "bcs naski"  # Tags to add to all generated cards
+
+# LLM Configuration
+llm_model: "gpt-4o"  # Model used for generating definitions and sentences
