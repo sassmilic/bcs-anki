@@ -1,2 +1,3 @@
 - use English translations when using Unsplash API
 - periodically write progress and predicted finish time
+- add local Anki media file to config
